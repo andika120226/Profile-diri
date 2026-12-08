@@ -15,13 +15,14 @@
   }
 }
 
-/* Mode Lihat Keseluruhan Background (ON/OFF Toggle) */
-main,
+/* Mode Lihat Keseluruhan Background (ON/OFF Toggle)
+   Hanya menyembunyikan konten & overlay, sementara gambar foto PageBackground tetap tampil 100% */
+main > div > *:not([data-page-bg="true"]),
 footer {
   transition: opacity 0.3s ease;
 }
 
-html.view-bg-only main,
+html.view-bg-only main > div > *:not([data-page-bg="true"]),
 html.view-bg-only footer,
 html.view-bg-only [data-bg-overlay="true"] {
   opacity: 0 !important;

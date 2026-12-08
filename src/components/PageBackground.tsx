@@ -24,6 +24,7 @@ export default function PageBackground({
 
   return (
     <div
+      data-page-bg="true"
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-20 h-[100dvh] w-full overflow-hidden"
     >
