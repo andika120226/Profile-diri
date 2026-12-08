@@ -52,7 +52,10 @@ export default function PageBackground({
       </div>
 
       {/* Soft Sky-Blue Daylight Overlay */}
-      <div className={`absolute inset-0 ${overlayClassName}`} />
+      <div
+        data-bg-overlay="true"
+        className={`absolute inset-0 transition-opacity duration-300 ${overlayClassName}`}
+      />
     </div>
   );
 }
