@@ -146,9 +146,9 @@ export default function HomePage() {
       {/* 2. Section About Me — Bento Grid Sky-Blue Frosted Glass */}
       <section
         id="about-bento"
-        className="mx-auto w-full max-w-6xl px-3.5 sm:px-6 py-10 sm:py-24"
+        className="mx-auto w-full max-w-6xl px-5 sm:px-6 py-10 sm:py-24"
       >
-        <div className="mb-4 sm:mb-8 flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between rounded-2xl sm:rounded-3xl border border-white/75 bg-sky-50/60 sm:bg-sky-50/75 px-4 py-3.5 sm:px-6 sm:py-5 backdrop-blur-md sm:backdrop-blur-xl shadow-lg shadow-sky-900/10">
+        <div className="mb-5 sm:mb-8 flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between rounded-2xl sm:rounded-3xl border border-white/70 bg-white/45 sm:bg-sky-50/75 px-4 py-3 sm:px-6 sm:py-5 backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-lg shadow-sky-900/10">
           <div>
             <p className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-sky-600">
               01 / Overview
@@ -167,9 +167,9 @@ export default function HomePage() {
         </div>
 
         {/* Bento Grid Container */}
-        <div className="grid grid-cols-1 gap-3.5 sm:gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-12">
           {/* KARTU 1 (Utama): Foto Profil & Ringkasan Fokus */}
-          <div className="lg:col-span-7 flex flex-row items-center sm:items-stretch gap-3.5 sm:gap-6 rounded-2xl sm:rounded-3xl border border-white/80 bg-sky-50/60 sm:bg-sky-50/75 p-3.5 sm:p-8 text-slate-900 backdrop-blur-md sm:backdrop-blur-xl shadow-lg sm:shadow-xl shadow-sky-900/10 transition hover:border-sky-300">
+          <div className="lg:col-span-7 flex flex-row items-center sm:items-stretch gap-3.5 sm:gap-6 rounded-2xl sm:rounded-3xl border border-white/70 bg-white/45 sm:bg-sky-50/75 p-3.5 sm:p-8 text-slate-900 backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-xl shadow-sky-900/10 transition hover:border-sky-300">
             {/* Foto Profil (Compact di samping teks pada HP agar tidak makan seluruh layar) */}
             <div className="relative h-32 w-24 sm:h-auto sm:w-52 shrink-0 overflow-hidden rounded-xl sm:rounded-2xl border-2 border-white bg-sky-100 shadow-md">
               <Image
@@ -238,7 +238,7 @@ export default function HomePage() {
           </div>
 
           {/* KARTU 2: Highlight Prestasi */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-white/80 bg-sky-50/60 sm:bg-sky-50/75 p-3.5 sm:p-8 text-slate-900 backdrop-blur-md sm:backdrop-blur-xl shadow-lg sm:shadow-xl shadow-sky-900/10 transition hover:border-sky-300">
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-white/70 bg-white/45 sm:bg-sky-50/75 p-3.5 sm:p-8 text-slate-900 backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-xl shadow-sky-900/10 transition hover:border-sky-300">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-200 bg-amber-100 text-amber-600">
                 <Trophy className="h-5 w-5" />
@@ -293,7 +293,7 @@ export default function HomePage() {
           </div>
 
           {/* KARTU 3: Kepemimpinan & Aktivitas */}
-          <div className="lg:col-span-12 rounded-2xl sm:rounded-3xl border border-white/85 bg-sky-50/70 p-4 sm:p-8 text-slate-900 backdrop-blur-xl shadow-xl shadow-sky-900/10">
+          <div className="lg:col-span-12 rounded-2xl sm:rounded-3xl border border-white/70 bg-white/45 sm:bg-sky-50/75 p-3.5 sm:p-8 text-slate-900 backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-xl shadow-sky-900/10">
             <div className="mb-6 flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-sky-100 text-sky-700">
                 <Award className="h-5 w-5" />
@@ -347,8 +347,8 @@ export default function HomePage() {
       </section>
 
       {/* 3. Section Tech Stack & Tools (4 Kartu Sky-Blue Glassmorphism) */}
-      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 pb-12 sm:pb-16">
-        <div className="mb-6 sm:mb-8 rounded-2xl sm:rounded-3xl border border-white/80 bg-sky-50/70 px-4 py-4 sm:px-6 sm:py-5 backdrop-blur-xl shadow-lg shadow-sky-900/10">
+      <section className="mx-auto w-full max-w-6xl px-5 sm:px-6 pb-12 sm:pb-16">
+        <div className="mb-5 sm:mb-8 rounded-2xl sm:rounded-3xl border border-white/70 bg-white/45 sm:bg-sky-50/75 px-4 py-3.5 sm:px-6 sm:py-5 backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-lg shadow-sky-900/10">
           <p className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-sky-600">
             02 / Capabilities
           </p>
@@ -368,7 +368,7 @@ export default function HomePage() {
             return (
               <div
                 key={category.title}
-                className="rounded-2xl sm:rounded-3xl border border-white/85 bg-sky-50/70 p-4 sm:p-7 text-slate-900 backdrop-blur-xl shadow-xl shadow-sky-900/10 transition hover:border-sky-300"
+                className="rounded-2xl sm:rounded-3xl border border-white/70 bg-white/45 sm:bg-sky-50/75 p-3.5 sm:p-7 text-slate-900 backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-xl shadow-sky-900/10 transition hover:border-sky-300"
               >
                 <div className="mb-4 sm:mb-5 flex items-center gap-3">
                   <span

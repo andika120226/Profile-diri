@@ -186,12 +186,12 @@ export default function HobbiesPage() {
         overlayClassName="bg-gradient-to-b from-sky-100/25 via-sky-50/20 to-sky-100/75"
       />
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 pb-16 sm:pb-20 space-y-10 sm:space-y-16">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 pb-16 sm:pb-20 space-y-10 sm:space-y-16">
         {/* ================================================================
             SECTION 1: GALERI MENGGAMBAR (OPEN SKETCHBOOK & MASONRY)
            ================================================================ */}
         <section>
-          <div className="rounded-2xl sm:rounded-3xl border border-white/80 bg-sky-50/70 p-5 sm:p-10 text-center backdrop-blur-xl shadow-xl shadow-sky-900/10">
+          <div className="rounded-2xl sm:rounded-3xl border border-white/70 bg-white/45 sm:bg-sky-50/75 p-4 sm:p-10 text-center backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-xl shadow-sky-900/10">
             <div className="mx-auto mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-100 px-3 py-1 text-[11px] sm:text-xs font-bold text-sky-800">
               <Palette className="h-3.5 w-3.5" />
               <span>Open Sketchbook &amp; Illustration</span>
@@ -276,7 +276,7 @@ export default function HobbiesPage() {
         {/* ================================================================
             SECTION 2: GAMING SHOWCASE (GENSHIN IMPACT + BUKU LORE TEYVAT)
            ================================================================ */}
-        <section className="rounded-2xl sm:rounded-3xl border border-white/85 bg-sky-50/75 p-4 sm:p-10 shadow-2xl shadow-sky-900/15 backdrop-blur-xl">
+        <section className="rounded-2xl sm:rounded-3xl border border-white/70 bg-white/50 sm:bg-sky-50/75 p-4 sm:p-10 shadow-lg sm:shadow-2xl shadow-sky-900/15 backdrop-blur-sm sm:backdrop-blur-xl">
           {/* Header Traveler Profile Card */}
           <div className="flex flex-col justify-between gap-6 border-b border-sky-200/80 pb-8 lg:flex-row lg:items-center">
             <div className="flex items-center gap-4">

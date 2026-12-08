@@ -313,9 +313,9 @@ export default function ProjectsPage() {
         overlayClassName="bg-gradient-to-b from-sky-100/25 via-sky-50/20 to-sky-100/75"
       />
 
-      <div className="mx-auto max-w-6xl px-3.5 sm:px-6 pb-16 sm:pb-20">
-        {/* Header Halaman Sky-Blue Glassmorphism (Ringkas di HP) */}
-        <div className="rounded-2xl sm:rounded-3xl border border-white/75 bg-sky-50/60 sm:bg-sky-50/75 p-4 sm:p-10 text-center backdrop-blur-md sm:backdrop-blur-xl shadow-lg shadow-sky-900/10">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 pb-16 sm:pb-20">
+        {/* Header Halaman Sky-Blue Glassmorphism (Transparan & Ringkas di HP) */}
+        <div className="rounded-2xl sm:rounded-3xl border border-white/70 bg-white/45 sm:bg-sky-50/75 p-4 sm:p-10 text-center backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-xl shadow-sky-900/10">
           <div className="mx-auto mb-2 inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-100/90 px-3 py-0.5 text-[10px] sm:text-xs font-bold text-sky-800">
             <Layers className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             <span>Portfolio Showcase</span>
@@ -352,7 +352,7 @@ export default function ProjectsPage() {
         </div>
 
         {/* Grid Layout Responsif: Compact Horizontal Row di HP, Card Grid 2-3 kolom di Desktop */}
-        <div className="mt-6 sm:mt-10 grid gap-3.5 sm:gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 sm:mt-10 grid gap-4 sm:gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, index) => (
             <motion.article
               key={project.id}
@@ -360,11 +360,11 @@ export default function ProjectsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: index * 0.04 }}
               whileHover={{ y: -6, scale: 1.01 }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-white/80 bg-sky-50/65 sm:bg-sky-50/80 backdrop-blur-md sm:backdrop-blur-xl shadow-lg shadow-sky-900/10 transition duration-300 hover:border-sky-400/80 hover:shadow-2xl hover:shadow-sky-500/20"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-white/70 bg-white/50 sm:bg-sky-50/80 backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-xl shadow-sky-900/10 transition duration-300 hover:border-sky-400/80 hover:shadow-2xl hover:shadow-sky-500/20"
             >
               <div className="flex flex-row sm:flex-col items-stretch">
                 {/* Thumbnail Gambar: Kotak kecil di kiri saat HP, full aspect-video di Desktop */}
-                <div className="relative w-24 sm:w-full shrink-0 sm:aspect-video overflow-hidden bg-sky-100">
+                <div className="relative w-20 sm:w-full shrink-0 sm:aspect-video overflow-hidden bg-sky-100">
                   <Image
                     src={project.image_url}
                     alt={project.title}
@@ -400,25 +400,28 @@ export default function ProjectsPage() {
                     {project.title}
                   </h2>
 
-                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm leading-relaxed text-slate-600 line-clamp-2 sm:line-clamp-none">
+                  <p className="mt-1 sm:mt-2 text-[11px] sm:text-sm leading-relaxed text-slate-700 line-clamp-1 sm:line-clamp-none">
                     {project.description}
                   </p>
 
-                  {/* Badge Teknologi (Maks 3 di HP agar ringkas) */}
-                  <div className="mt-2 sm:mt-4 flex flex-wrap gap-1 sm:gap-1.5">
-                    {project.tech_stack.slice(0, 3).map((tech) => (
+                  {/* Badge Teknologi (Maks 2 di HP agar ringkas) */}
+                  <div className="mt-1.5 sm:mt-4 flex flex-wrap gap-1 sm:gap-1.5">
+                    {project.tech_stack.slice(0, 2).map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-sky-200 bg-white/85 px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-[11px] font-semibold text-sky-900"
+                        className="rounded-full border border-sky-200 bg-white/80 px-2 py-0.5 sm:px-3 sm:py-1 text-[9px] sm:text-[11px] font-semibold text-sky-900"
                       >
                         {tech}
                       </span>
                     ))}
-                    {project.tech_stack.length > 3 && (
-                      <span className="hidden sm:inline-block rounded-full border border-sky-200 bg-white/85 px-3 py-1 text-[11px] font-semibold text-sky-900">
-                        +{project.tech_stack.length - 3}
+                    {project.tech_stack.slice(2).map((tech) => (
+                      <span
+                        key={tech}
+                        className="hidden sm:inline-block rounded-full border border-sky-200 bg-white/85 px-3 py-1 text-[11px] font-semibold text-sky-900"
+                      >
+                        {tech}
                       </span>
-                    )}
+                    ))}
                   </div>
                 </div>
               </div>

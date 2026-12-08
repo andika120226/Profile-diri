@@ -195,9 +195,9 @@ export default function JourneyPage() {
         overlayClassName="bg-gradient-to-b from-sky-100/15 via-sky-50/15 to-sky-100/65"
       />
 
-      <div className="mx-auto max-w-6xl px-3.5 sm:px-6 pb-16 sm:pb-20">
-        {/* Header Halaman — Ultra-compact di HP agar tidak menutupi layar */}
-        <div className="rounded-2xl sm:rounded-3xl border border-white/75 bg-sky-50/60 sm:bg-sky-50/75 p-4 sm:p-10 text-center backdrop-blur-md sm:backdrop-blur-xl shadow-lg shadow-sky-900/10">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 pb-16 sm:pb-20">
+        {/* Header Halaman — Ultra-compact & translucent di HP */}
+        <div className="rounded-2xl sm:rounded-3xl border border-white/70 bg-white/45 sm:bg-sky-50/75 p-4 sm:p-10 text-center backdrop-blur-sm sm:backdrop-blur-xl shadow-md sm:shadow-lg shadow-sky-900/10">
           <div className="mx-auto mb-2 inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-100/90 px-3 py-0.5 text-[10px] sm:text-xs font-bold text-sky-800">
             <Compass className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             <span>Milestone &amp; Track Record</span>
@@ -281,7 +281,7 @@ export default function JourneyPage() {
                       duration: 0.5,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="ml-7 sm:ml-11 md:ml-0 w-[calc(100%-1.75rem)] md:w-[46%] overflow-hidden rounded-2xl sm:rounded-3xl border border-white/80 bg-sky-50/65 md:bg-sky-50/80 backdrop-blur-md md:backdrop-blur-xl shadow-lg shadow-sky-900/10 transition hover:border-sky-400"
+                    className="ml-7 sm:ml-11 md:ml-0 w-[calc(100%-1.75rem)] md:w-[46%] overflow-hidden rounded-2xl sm:rounded-3xl border border-white/70 bg-white/50 md:bg-sky-50/80 backdrop-blur-sm md:backdrop-blur-xl shadow-md sm:shadow-lg shadow-sky-900/10 transition hover:border-sky-400"
                   >
                     {/* DESKTOP IMAGE BANNER */}
                     {item.image && (
