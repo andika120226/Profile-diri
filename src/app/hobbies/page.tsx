@@ -17,6 +17,8 @@ import {
   Zap,
   Shield,
   Camera,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import PageBackground from "@/components/PageBackground";
 import GenshinLoreBook from "@/components/GenshinLoreBook";
@@ -112,12 +114,44 @@ export default function HobbiesPage() {
   const [drawings, setDrawings] = useState<DrawingItem[]>(INITIAL_DRAWINGS);
   const [activeBook, setActiveBook] =
     useState<(typeof sketchbookTabs)[number]>("Semua");
-  const [selectedImage, setSelectedImage] = useState<{
-    src: string;
-    title: string;
-    subtitle?: string;
+  const [lightbox, setLightbox] = useState<{
+    items: { src: string; title: string; subtitle?: string }[];
+    index: number;
   } | null>(null);
   const [copiedUid, setCopiedUid] = useState(false);
+
+  const activeLightboxItem = lightbox ? lightbox.items[lightbox.index] : null;
+
+  const handlePrevLightbox = () => {
+    setLightbox((prev) => {
+      if (!prev) return null;
+      return {
+        ...prev,
+        index: (prev.index - 1 + prev.items.length) % prev.items.length,
+      };
+    });
+  };
+
+  const handleNextLightbox = () => {
+    setLightbox((prev) => {
+      if (!prev) return null;
+      return {
+        ...prev,
+        index: (prev.index + 1) % prev.items.length,
+      };
+    });
+  };
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") handlePrevLightbox();
+      else if (e.key === "ArrowRight") handleNextLightbox();
+      else if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightbox]);
 
   // Otomatis fetch gambar tambahan dari tabel 'drawings' Supabase bila .env.local aktif
   useEffect(() => {
@@ -235,10 +269,13 @@ export default function HobbiesPage() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
                 onClick={() =>
-                  setSelectedImage({
-                    src: art.src,
-                    title: art.title,
-                    subtitle: art.category,
+                  setLightbox({
+                    items: filteredDrawings.map((d) => ({
+                      src: d.src,
+                      title: d.title,
+                      subtitle: d.category,
+                    })),
+                    index,
                   })
                 }
                 className="group relative cursor-pointer break-inside-avoid overflow-hidden rounded-2xl sm:rounded-3xl border-2 sm:border-4 border-white/85 bg-sky-50/80 shadow-lg sm:shadow-xl backdrop-blur-md transition hover:border-sky-400"
@@ -349,17 +386,20 @@ export default function HobbiesPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
-              {GENSHIN_CHARACTERS.map((char) => {
+              {GENSHIN_CHARACTERS.map((char, charIdx) => {
                 const ElementIcon = getElementIcon(char.elementKey);
                 return (
                   <motion.article
                     key={char.name}
                     whileHover={{ y: -6, scale: 1.01 }}
                     onClick={() =>
-                      setSelectedImage({
-                        src: char.statImage,
-                        title: `${char.name} — Character Build & Stats`,
-                        subtitle: `${char.element} • ${char.weapon}`,
+                      setLightbox({
+                        items: GENSHIN_CHARACTERS.map((c) => ({
+                          src: c.statImage,
+                          title: `${c.name} — Character Build & Stats`,
+                          subtitle: `${c.element} • ${c.weapon}`,
+                        })),
+                        index: charIdx,
                       })
                     }
                     className={`group relative cursor-pointer overflow-hidden rounded-2xl sm:rounded-3xl border bg-gradient-to-b ${char.cardBg} p-2.5 sm:p-4 shadow-md transition hover:shadow-xl`}
@@ -429,14 +469,17 @@ export default function HobbiesPage() {
               In-Game Character Stats &amp; Artifact Builds
             </h3>
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-              {GENSHIN_STAT_PANELS.map((panel) => (
+              {GENSHIN_STAT_PANELS.map((panel, panelIdx) => (
                 <div
                   key={panel.src}
                   onClick={() =>
-                    setSelectedImage({
-                      src: panel.src,
-                      title: panel.title,
-                      subtitle: `Genshin Impact UID: ${GENSHIN_PROFILE.uid}`,
+                    setLightbox({
+                      items: GENSHIN_STAT_PANELS.map((p) => ({
+                        src: p.src,
+                        title: p.title,
+                        subtitle: `Genshin Impact UID: ${GENSHIN_PROFILE.uid}`,
+                      })),
+                      index: panelIdx,
                     })
                   }
                   className="group relative aspect-video cursor-pointer overflow-hidden rounded-2xl border-2 border-white bg-sky-100 shadow-md transition hover:border-sky-400"
@@ -465,14 +508,17 @@ export default function HobbiesPage() {
               <span>Teyvat Adventure &amp; Story Moments</span>
             </h3>
             <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-              {GENSHIN_MOMENT_GALLERY.map((moment) => (
+              {GENSHIN_MOMENT_GALLERY.map((moment, momentIdx) => (
                 <div
                   key={moment.src}
                   onClick={() =>
-                    setSelectedImage({
-                      src: moment.src,
-                      title: moment.title,
-                      subtitle: "Genshin Impact Gallery",
+                    setLightbox({
+                      items: GENSHIN_MOMENT_GALLERY.map((m) => ({
+                        src: m.src,
+                        title: m.title,
+                        subtitle: "Genshin Impact Gallery",
+                      })),
+                      index: momentIdx,
                     })
                   }
                   className="group relative aspect-video cursor-pointer overflow-hidden rounded-2xl border-2 border-white bg-sky-100 shadow-md transition hover:border-sky-400"
@@ -492,52 +538,81 @@ export default function HobbiesPage() {
       </div>
 
       {/* ================================================================
-          MODAL LIGHTBOX (ZOOM KE TENGAH LAYAR + BACKDROP BLUR)
+          MODAL LIGHTBOX (ZOOM + PANAH KANAN/KIRI + KEYBOARD SUPPORT)
          ================================================================ */}
       <AnimatePresence>
-        {selectedImage && (
+        {lightbox && activeLightboxItem && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
+            onClick={() => setLightbox(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 sm:p-4 backdrop-blur-md"
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
+              exit={{ scale: 0.92, opacity: 0 }}
               transition={{ type: "spring", stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl border border-white bg-white shadow-2xl"
+              className="relative max-h-[92vh] w-full max-w-4xl overflow-hidden rounded-3xl border border-white bg-white shadow-2xl"
             >
               <button
-                onClick={() => setSelectedImage(null)}
+                onClick={() => setLightbox(null)}
                 aria-label="Tutup Lightbox"
-                className="absolute top-4 right-4 z-10 rounded-full bg-white/90 p-2 text-slate-800 shadow-md transition hover:bg-sky-50"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 rounded-full bg-white/90 p-2 text-slate-800 shadow-md transition hover:bg-sky-50"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="relative h-[65vh] sm:h-[75vh] w-full bg-slate-100">
+              {/* Area Gambar + Tombol Arrow Kiri / Kanan */}
+              <div className="relative h-[62vh] sm:h-[75vh] w-full bg-slate-100">
                 <Image
-                  src={selectedImage.src}
-                  alt={selectedImage.title}
+                  src={activeLightboxItem.src}
+                  alt={activeLightboxItem.title}
                   fill
                   sizes="90vw"
-                  className="object-contain p-3"
+                  className="object-contain p-2 sm:p-4"
                 />
+
+                {lightbox.items.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handlePrevLightbox}
+                      aria-label="Gambar Sebelumnya"
+                      className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-sky-200 bg-white/90 text-slate-800 shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-sky-500 hover:text-white"
+                    >
+                      <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextLightbox}
+                      aria-label="Gambar Selanjutnya"
+                      className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-sky-200 bg-white/90 text-slate-800 shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-sky-500 hover:text-white"
+                    >
+                      <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
+                    </button>
+                  </>
+                )}
               </div>
 
-              <div className="border-t border-slate-100 bg-white px-6 py-4">
-                {selectedImage.subtitle && (
-                  <p className="text-xs font-bold text-sky-600">
-                    {selectedImage.subtitle}
-                  </p>
+              <div className="flex items-center justify-between gap-4 border-t border-slate-100 bg-white px-5 py-3.5 sm:px-6 sm:py-4">
+                <div className="min-w-0">
+                  {activeLightboxItem.subtitle && (
+                    <p className="text-xs font-bold text-sky-600 truncate">
+                      {activeLightboxItem.subtitle}
+                    </p>
+                  )}
+                  <h3 className="text-sm sm:text-lg font-extrabold text-slate-900 truncate">
+                    {activeLightboxItem.title}
+                  </h3>
+                </div>
+                {lightbox.items.length > 1 && (
+                  <span className="shrink-0 rounded-full bg-sky-100 px-3 py-1 font-mono text-xs font-bold text-sky-800">
+                    {lightbox.index + 1} / {lightbox.items.length}
+                  </span>
                 )}
-                <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                  {selectedImage.title}
-                </h3>
               </div>
             </motion.div>
           </motion.div>
