@@ -37,71 +37,69 @@ interface DrawingItem {
   aspect: string;
 }
 
-const INITIAL_DRAWINGS: DrawingItem[] = [
-  {
-    id: "draw-1",
-    title: "Duo Character Dynamic Sketch",
-    category: "Anime Studies A5",
-    src: "/gambar/couple.jpg",
-    aspect: "aspect-[4/5]",
-  },
-  {
-    id: "draw-2",
-    title: "Dark Fantasy Creature Concept",
-    category: "Digital & Concept A5",
-    src: "/gambar/monster.jpg",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    id: "draw-3",
-    title: "Anime Expression & Line Study I",
-    category: "Anime Studies A5",
-    src: "/gambar/1768809587708.jpg",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    id: "draw-4",
-    title: "Character Pose & Anatomy Sketch",
-    category: "Anime Studies A5",
-    src: "/gambar/1768809587718.jpg",
-    aspect: "aspect-square",
-  },
-  {
-    id: "draw-5",
-    title: "Stylized Portrait Illustration",
-    category: "Mixed Media A5",
-    src: "/gambar/1768809587728.jpg",
-    aspect: "aspect-[4/5]",
-  },
-  {
-    id: "draw-6",
-    title: "Original Concept Study II",
-    category: "Digital & Concept A5",
-    src: "/gambar/1768809587740.jpg",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    id: "draw-7",
-    title: "Shading & Hatching Practice",
-    category: "Mixed Media A5",
-    src: "/gambar/1768809587750.jpg",
-    aspect: "aspect-[4/5]",
-  },
-  {
-    id: "draw-8",
-    title: "Action Frame Sketchbook",
-    category: "Digital & Concept A5",
-    src: "/gambar/1768809587761.jpg",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    id: "draw-9",
-    title: "Anime Character Sheet III",
-    category: "Anime Studies A5",
-    src: "/gambar/1768809587772.jpg",
-    aspect: "aspect-square",
-  },
+const DRAWING_FILES = [
+  "couple.jpg",
+  "monster.jpg",
+  "1768809587708.jpg",
+  "1768809587718.jpg",
+  "1768809587728.jpg",
+  "1768809587740.jpg",
+  "1768809587750.jpg",
+  "1768809587761.jpg",
+  "1768809587772.jpg",
+  "1768809587782.jpg",
+  "1768809587793.jpg",
+  "1768809587803.jpg",
+  "1768809587813.jpg",
+  "1768809587836.jpg",
+  "1768809587848.jpg",
+  "1768809587859.jpg",
+  "1768809587869.jpeg",
+  "1768809587881.jpg",
+  "1768809587895.jpg",
+  "1768809587913.jpg",
+  "1768809587932.jpg",
+  "1768809587947.jpg",
+  "1768809587958.jpg",
+  "1768809587971.jpg",
+  "1768809587983.jpg",
+  "1768809587997.jpg",
+  "1768809588014.jpg",
+  "1768809588027.jpg",
+  "1768809588038.jpg",
+  "1768809588050.jpg",
+  "1768809588059.jpg",
+  "1768809588072.jpg",
+  "1768809588084.jpg",
+  "1768809588094.jpg",
+  "1768809588105.jpg",
+  "1768809588116.jpg",
+  "1768809588125.jpg",
+  "1768809588137.jpg",
+  "1768809588148.jpg",
+  "1768844086204.jpg",
 ];
+
+const SKETCH_CATEGORIES: DrawingItem["category"][] = [
+  "Anime Studies A5",
+  "Digital & Concept A5",
+  "Mixed Media A5",
+];
+
+const ASPECT_CLASSES = ["aspect-[4/5]", "aspect-[3/4]", "aspect-square"];
+
+const INITIAL_DRAWINGS: DrawingItem[] = DRAWING_FILES.map((file, idx) => ({
+  id: `draw-${idx + 1}`,
+  title:
+    file === "couple.jpg"
+      ? "Duo Character Dynamic Sketch"
+      : file === "monster.jpg"
+      ? "Dark Fantasy Creature Concept"
+      : `Sketchbook Study #${idx - 1}`,
+  category: SKETCH_CATEGORIES[idx % SKETCH_CATEGORIES.length],
+  src: `/gambar/${file}`,
+  aspect: ASPECT_CLASSES[idx % ASPECT_CLASSES.length],
+}));
 
 const sketchbookTabs = [
   "Semua",
